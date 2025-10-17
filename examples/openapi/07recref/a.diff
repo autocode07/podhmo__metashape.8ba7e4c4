@@ -1,0 +1,38 @@
+--- 00runcode/output.json
++++ 07recref/output.json
+@@ -9,11 +9,34 @@
+           },
+           "age": {
+             "type": "integer"
++          },
++          "father": {
++            "$ref": "#/components/schemas/Person"
++          },
++          "mother": {
++            "$ref": "#/components/schemas/Person"
++          },
++          "extra": {
++            "$ref": "#/components/schemas/Extra"
+           }
+         },
+         "required": [
+           "name",
+-          "age"
++          "age",
++          "father",
++          "extra"
++        ],
++        "additionalProperties": false
++      },
++      "Extra": {
++        "type": "object",
++        "properties": {
++          "memo": {
++            "type": "string"
++          }
++        },
++        "required": [
++          "memo"
+         ],
+         "additionalProperties": false
+       }

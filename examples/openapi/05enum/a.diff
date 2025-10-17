@@ -1,0 +1,31 @@
+--- 00runcode/output.json
++++ 05enum/output.json
+@@ -9,11 +9,27 @@
+           },
+           "age": {
+             "type": "integer"
++          },
++          "personality": {
++            "type": "string",
++            "enum": [
++              "chaos",
++              "neutral",
++              "law"
++            ]
++          },
++          "gender": {
++            "type": "string",
++            "enum": [
++              "F",
++              "M"
++            ]
+           }
+         },
+         "required": [
+           "name",
+-          "age"
++          "age",
++          "personality"
+         ],
+         "additionalProperties": false
+       }

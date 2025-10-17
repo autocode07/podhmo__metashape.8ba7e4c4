@@ -1,0 +1,38 @@
+{
+  "components": {
+    "schemas": {
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "type": "integer"
+          },
+          "personality": {
+            "type": "string",
+            "enum": [
+              "chaos",
+              "neutral",
+              "law"
+            ]
+          },
+          "gender": {
+            "type": "string",
+            "enum": [
+              "F",
+              "M"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "age",
+          "personality"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

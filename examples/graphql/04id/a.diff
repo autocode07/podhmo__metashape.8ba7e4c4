@@ -1,0 +1,9 @@
+--- left
++++ right
+@@ -1,5 +1,5 @@
+ type Todo {
+-  id: String
++  id: ID
+   name: String
+   description: String!
+   priority: Int!

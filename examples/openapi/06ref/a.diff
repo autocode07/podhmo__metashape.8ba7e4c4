@@ -1,0 +1,31 @@
+--- 00runcode/output.json
++++ 06ref/output.json
+@@ -9,11 +9,27 @@
+           },
+           "age": {
+             "type": "integer"
++          },
++          "extra": {
++            "$ref": "#/components/schemas/Extra"
+           }
+         },
+         "required": [
+           "name",
+-          "age"
++          "age",
++          "extra"
++        ],
++        "additionalProperties": false
++      },
++      "Extra": {
++        "type": "object",
++        "properties": {
++          "memo": {
++            "type": "string"
++          }
++        },
++        "required": [
++          "memo"
+         ],
+         "additionalProperties": false
+       }

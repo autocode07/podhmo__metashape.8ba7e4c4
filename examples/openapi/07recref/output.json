@@ -1,0 +1,45 @@
+{
+  "components": {
+    "schemas": {
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "type": "integer"
+          },
+          "father": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "mother": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "extra": {
+            "$ref": "#/components/schemas/Extra"
+          }
+        },
+        "required": [
+          "name",
+          "age",
+          "father",
+          "extra"
+        ],
+        "additionalProperties": false
+      },
+      "Extra": {
+        "type": "object",
+        "properties": {
+          "memo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "memo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

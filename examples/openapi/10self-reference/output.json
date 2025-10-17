@@ -1,0 +1,38 @@
+{
+  "components": {
+    "schemas": {
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "spouse": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "friends": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            }
+          },
+          "manager": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "employees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "friends",
+          "employees"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
