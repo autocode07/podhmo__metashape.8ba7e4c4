@@ -115,35 +115,21 @@ def typeinfo(
     underlying = getattr(typ, "__origin__", None)
 
     if underlying is None:
-        if not hasattr(typ, "__iter__"):
-            underlying = typ  # xxx
-        elif issubclass(typ, str):
-            underlying = typ
-        elif issubclass(typ, bytes):
-            underlying = typ
-        elif issubclass(typ, t.Sequence):
-            childinfo = typeinfo(_anytype, default=default)
-            return Container(
-                raw=raw,
-                type_=tuple if issubclass(typ, tuple) else t.Sequence,
-                container_type="tuple" if issubclass(typ, tuple) else "list",
-                args=(childinfo,),
-                user_defined_type=childinfo.user_defined_type,
-            )
-        elif issubclass(typ, t.Mapping):
-            childinfo = typeinfo(_anytype, default=default)
-            return Container(
-                raw=raw,
-                type_=t.Mapping,
-                container_type="dict",
-                args=(childinfo, childinfo),
-                user_defined_type=childinfo.user_defined_type,
-            )
-        else:
-            underlying = typ  # xxx
-    else:
         if underlying == t.Union:
             if len(args) == 2:
+                is_optional = _nonetype in args
+                if is_optional:
+                    args = [x for x in args if x != _nonetype]
+                    typ = t.Union[tuple(args)]  # type: ignore
+                return Container_with_children(
+                    container_type="union",
+                    raw=raw,
+                    type_=typ,
+                    args=tuple([typeinfo(t, default=default) for t in args]),
+                    is_optional=is_optional,
+                    is_combined=True,
+                )
+            else:
                 if args[0] == _nonetype:
                     is_optional = True
                     typ = underlying = args[1]
@@ -159,19 +145,6 @@ def typeinfo(
                         is_optional=is_optional,
                         is_combined=True,
                     )
-            else:
-                is_optional = _nonetype in args
-                if is_optional:
-                    args = [x for x in args if x != _nonetype]
-                    typ = t.Union[tuple(args)]  # type: ignore
-                return Container_with_children(
-                    container_type="union",
-                    raw=raw,
-                    type_=typ,
-                    args=tuple([typeinfo(t, default=default) for t in args]),
-                    is_optional=is_optional,
-                    is_combined=True,
-                )
 
         if hasattr(typ, "__origin__"):
             underlying = typ.__origin__
@@ -207,6 +180,33 @@ def typeinfo(
                 )
             else:
                 return default(typ)
+    else:
+        if not hasattr(typ, "__iter__"):
+            underlying = typ  # xxx
+        elif issubclass(typ, str):
+            underlying = typ
+        elif issubclass(typ, bytes):
+            underlying = typ
+        elif issubclass(typ, t.Sequence):
+            childinfo = typeinfo(_anytype, default=default)
+            return Container(
+                raw=raw,
+                type_=tuple if issubclass(typ, tuple) else t.Sequence,
+                container_type="tuple" if issubclass(typ, tuple) else "list",
+                args=(childinfo,),
+                user_defined_type=childinfo.user_defined_type,
+            )
+        elif issubclass(typ, t.Mapping):
+            childinfo = typeinfo(_anytype, default=default)
+            return Container(
+                raw=raw,
+                type_=t.Mapping,
+                container_type="dict",
+                args=(childinfo, childinfo),
+                user_defined_type=childinfo.user_defined_type,
+            )
+        else:
+            underlying = typ  # xxx
 
     supertypes = []
     while hasattr(underlying, "__supertype__"):
